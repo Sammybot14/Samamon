@@ -5,7 +5,6 @@ Main game module that runs the game loop and handles user interaction.
 """
 
 import random
-import sys
 from typing import Optional
 
 from creature import create_creature, create_wild_creature, CREATURE_SPECIES

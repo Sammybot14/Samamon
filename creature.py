@@ -4,7 +4,10 @@ Defines the Creature class and available creature types.
 """
 
 import random
-from typing import List, Optional
+from typing import List, Optional, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from area import AREAS
 
 
 class Move:
@@ -193,12 +196,13 @@ def create_creature(species: str, level: int = 5, nickname: str = None) -> Optio
 
 def create_wild_creature(area_name: str = "grasslands") -> Creature:
     """Create a random wild creature appropriate for the area."""
-    from area import AREAS
+    # Import here to avoid circular dependency at module load time
+    import area as area_module
     
-    if area_name in AREAS:
-        area = AREAS[area_name]
-        species = random.choice(area["creatures"])
-        level = random.randint(area["min_level"], area["max_level"])
+    if area_name in area_module.AREAS:
+        area_data = area_module.AREAS[area_name]
+        species = random.choice(area_data["creatures"])
+        level = random.randint(area_data["min_level"], area_data["max_level"])
     else:
         # Default
         species = random.choice(list(CREATURE_SPECIES.keys()))

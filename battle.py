@@ -5,7 +5,7 @@ Handles battle mechanics between creatures.
 
 import random
 from typing import Tuple, Optional
-from creature import Creature, Move
+from creature import Creature, Move, MOVES
 
 
 class Battle:
@@ -51,7 +51,6 @@ class Battle:
         """Opponent creature attacks player."""
         if not self.opponent_creature.moves:
             # If no moves, use a basic tackle
-            from creature import MOVES
             move = MOVES["tackle"]
         else:
             move = random.choice(self.opponent_creature.moves)

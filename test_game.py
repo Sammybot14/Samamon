@@ -3,7 +3,7 @@ Unit tests for Samamon game components.
 """
 
 import unittest
-from creature import Creature, Move, create_creature, CREATURE_SPECIES
+from creature import Creature, Move, create_creature
 from battle import Battle
 from player import Player
 from area import AREAS, get_area_info
